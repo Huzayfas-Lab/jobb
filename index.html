@@ -1156,6 +1156,62 @@ footer {
 .modal-body code { font-family: var(--font-mono); font-size: 12px; background: var(--surface-high); padding: 1px 5px; border-radius: 4px; }
 .modal-actions { display: flex; gap: .75rem; justify-content: flex-end; flex-wrap: wrap; }
 
+/* ═══ DADDY GATE ═══ */
+#modal-daddy { z-index: 400; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: rgba(6,14,32,.88); }
+#modal-daddy .modal-box { max-width: 420px; align-items: center; text-align: center; gap: 1rem; }
+.daddy-title {
+  font-family: var(--font-mono);
+  font-size: clamp(1.1rem, 4.5vw, 1.45rem);
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--on-surface);
+}
+.daddy-choices { display: flex; gap: .75rem; flex-wrap: wrap; justify-content: center; }
+.daddy-note {
+  min-height: 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: lowercase;
+  color: var(--primary);
+}
+.daddy-note.good { color: #4ade80; }
+#daddy-yes.correct {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  box-shadow: 0 0 34px rgba(74,222,128,.55), inset 0 1px 0 rgba(255,255,255,.2);
+}
+@keyframes daddy-shake {
+  0%,100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+.shake { animation: daddy-shake .4s ease; }
+.daddy-optout {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em;
+  color: var(--on-surface-dim); cursor: pointer;
+}
+.daddy-optout input { accent-color: var(--primary); cursor: pointer; }
+
+.daddy-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--on-surface-dim);
+  background: rgba(45,52,73,.5);
+  border: 1px solid var(--outline-dim);
+  border-radius: var(--r-full);
+  padding: 4px 12px;
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: var(--t);
+}
+.daddy-pill:hover { border-color: var(--primary); color: var(--on-surface); }
+.daddy-pill.on { color: var(--primary); border-color: rgba(192,193,255,.4); }
+
 .dropzone {
   border: 2px dashed var(--outline-dim);
   border-radius: var(--r);
@@ -1387,6 +1443,7 @@ footer {
   <div class="header-top">
     <a class="logo" href="#" aria-label="Jobbportal hem">Jobb<em>portal</em></a>
     <span id="batch-badge" class="batch-badge">Laddar…</span>
+    <button id="daddy-pill" class="daddy-pill" type="button" aria-pressed="true">DADDY: ON</button>
   </div>
 
   <div class="hero-wrap">
@@ -1535,6 +1592,21 @@ footer {
 
 <!-- ═══ TOAST CONTAINER ═══ -->
 <div id="toast-container" aria-live="assertive" aria-atomic="false"></div>
+
+<!-- ═══ MODAL: DADDY GATE ═══ -->
+<div id="modal-daddy" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="daddy-title">
+  <div class="modal-box">
+    <h2 class="daddy-title" id="daddy-title">Who is your daddy</h2>
+    <div class="daddy-choices">
+      <button id="daddy-yes" class="btn-primary" type="button">Hudhayfa</button>
+      <button id="daddy-no" class="btn-glass" type="button">No one</button>
+    </div>
+    <p id="daddy-note" class="daddy-note" role="status" aria-live="polite"></p>
+    <label class="daddy-optout">
+      <input id="daddy-optout" type="checkbox"> don't ask again
+    </label>
+  </div>
+</div>
 
 <!-- ═══ MODAL: CONFIRM SÖK JOBB ═══ -->
 <div id="modal-confirm" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
@@ -2869,7 +2941,76 @@ function toggleEl(id, show) { const el = document.getElementById(id); if (el) el
 // ═══════════════════════════════════════════════════════
 // INIT
 // ═══════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════
+// DADDY GATE — joke entry popup, once per visit
+// ═══════════════════════════════════════════════════════
+const DADDY_DENIALS = ['stop the cap', 'still capping', 'be serious'];
+let daddyDenials = 0;
+
+function daddyAskEnabled() { return LS.get('daddy_ask', true) !== false; }
+
+function setDaddyAsk(on) {
+  LS.set('daddy_ask', on);
+  const pill = document.getElementById('daddy-pill');
+  pill.textContent = 'DADDY: ' + (on ? 'ON' : 'OFF');
+  pill.classList.toggle('on', on);
+  pill.setAttribute('aria-pressed', String(on));
+  pill.title = on ? 'Frågan visas varje besök' : 'Frågan visas inte längre';
+}
+
+function daddyInert(on) {
+  for (const el of document.body.children) {
+    if (el.id !== 'modal-daddy') el.inert = on;
+  }
+}
+
+function closeDaddyGate() {
+  document.getElementById('modal-daddy').classList.add('hidden');
+  daddyInert(false);
+}
+
+function initDaddyGate() {
+  setDaddyAsk(daddyAskEnabled());
+  document.getElementById('daddy-pill').addEventListener('click', () => {
+    setDaddyAsk(!daddyAskEnabled());
+  });
+
+  const box = document.getElementById('modal-daddy');
+  const note = document.getElementById('daddy-note');
+  const yes = document.getElementById('daddy-yes');
+  const no = document.getElementById('daddy-no');
+  const optout = document.getElementById('daddy-optout');
+
+  no.addEventListener('click', () => {
+    no.classList.remove('shake');
+    void no.offsetWidth;            // restart the animation
+    no.classList.add('shake');
+    note.classList.remove('good');
+    note.textContent = DADDY_DENIALS[Math.min(daddyDenials, DADDY_DENIALS.length - 1)];
+    daddyDenials++;
+  });
+
+  yes.addEventListener('click', () => {
+    yes.classList.add('correct');
+    note.classList.add('good');
+    note.textContent = 'good boy';
+    setTimeout(closeDaddyGate, 1000);
+  });
+
+  optout.addEventListener('change', () => setDaddyAsk(!optout.checked));
+
+  let seen = false;
+  try { seen = sessionStorage.getItem('jp_daddy_seen') === '1'; } catch {}
+  if (!daddyAskEnabled() || seen) return;
+  try { sessionStorage.setItem('jp_daddy_seen', '1'); } catch {}
+
+  box.classList.remove('hidden');
+  daddyInert(true);
+  yes.focus();
+}
+
 window.addEventListener('DOMContentLoaded', async () => {
+  initDaddyGate();
   initStarField();
 
   supabase = initSupabase();
