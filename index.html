@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Jobbportal — jobbsökare för lager, butik, skolvikariat och bud i Stockholm" />
-  <title>Jobbportal · Stockholm</title>
+  <meta name="description" content="Jobbportal — personlig jobbsökare för lager, logistik och industri i Stockholm" />
+  <title>Jobbportal · Tawakkul Al-Allah</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400;1,6..72,500;1,6..72,600&family=Geist:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -36,20 +36,10 @@
   --lager-border: rgba(78,222,163,.35);
   --lager-glow: rgba(78,222,163,.22);
 
-  --butik: #ffb86b;
-  --butik-dim: rgba(255,184,107,.12);
-  --butik-border: rgba(255,184,107,.35);
-  --butik-glow: rgba(255,184,107,.22);
-
-  --skolvikarie: #8ad7ff;
-  --skolvikarie-dim: rgba(138,215,255,.12);
-  --skolvikarie-border: rgba(138,215,255,.35);
-  --skolvikarie-glow: rgba(138,215,255,.22);
-
-  --delivery: #c9a6ff;
-  --delivery-dim: rgba(201,166,255,.12);
-  --delivery-border: rgba(201,166,255,.35);
-  --delivery-glow: rgba(201,166,255,.22);
+  --industri: #ffb86b;
+  --industri-dim: rgba(255,184,107,.12);
+  --industri-border: rgba(255,184,107,.35);
+  --industri-glow: rgba(255,184,107,.22);
 
   --ansökt-color: #4edea3;
   --ansökt-border: rgba(78,222,163,.5);
@@ -388,9 +378,7 @@ body {
 }
 
 .stat-card.lager .stat-num       { color: var(--lager); }
-.stat-card.butik .stat-num       { color: var(--butik); }
-.stat-card.skolvikarie .stat-num { color: var(--skolvikarie); }
-.stat-card.delivery .stat-num    { color: var(--delivery); }
+.stat-card.industri .stat-num       { color: var(--industri); }
 .stat-card.urgent .stat-num    { color: var(--urgent); }
 .stat-card.ansökt  .stat-num   { color: var(--ansökt-color); }
 .stat-card.sparade .stat-num   { color: var(--sparad-color); }
@@ -554,10 +542,8 @@ body {
 }
 .chip:hover { border-color: var(--outline); color: var(--on-surface); }
 .chip.chip-active, .chip[data-active="true"] { background: var(--surface-highest); border-color: var(--primary); color: var(--primary); }
-.chip[data-cat="Lager"][data-active="true"]       { border-color: var(--lager); color: var(--lager); background: var(--lager-dim); }
-.chip[data-cat="Butik"][data-active="true"]       { border-color: var(--butik); color: var(--butik); background: var(--butik-dim); }
-.chip[data-cat="Skolvikarie"][data-active="true"] { border-color: var(--skolvikarie); color: var(--skolvikarie); background: var(--skolvikarie-dim); }
-.chip[data-cat="Delivery"][data-active="true"]    { border-color: var(--delivery); color: var(--delivery); background: var(--delivery-dim); }
+.chip[data-cat="Lager & Logistik"][data-active="true"]       { border-color: var(--lager); color: var(--lager); background: var(--lager-dim); }
+.chip[data-cat="Industri"][data-active="true"]       { border-color: var(--industri); color: var(--industri); background: var(--industri-dim); }
 .chip[data-status="a"][data-active="true"] { border-color: var(--ansökt-border); color: var(--ansökt-color); background: var(--ansökt-bg); }
 .chip[data-status="s"][data-active="true"] { border-color: var(--sparad-border); color: var(--sparad-color); background: var(--sparad-bg); }
 .chip[data-status="x"][data-active="true"] { border-color: var(--skrap-border); color: var(--skrap-color); background: var(--skrap-bg); }
@@ -669,9 +655,7 @@ body {
   z-index: 2;
 }
 .job-card.cat-lager .card-stripe       { background: var(--lager); }
-.job-card.cat-butik .card-stripe       { background: var(--butik); }
-.job-card.cat-skolvikarie .card-stripe { background: var(--skolvikarie); }
-.job-card.cat-delivery .card-stripe    { background: var(--delivery); }
+.job-card.cat-industri .card-stripe       { background: var(--industri); }
 
 .card-body {
   position: relative;
@@ -710,9 +694,7 @@ body {
   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
 }
 .job-card.cat-lager .card-icon-chip .material-symbols-outlined       { color: var(--lager); }
-.job-card.cat-butik .card-icon-chip .material-symbols-outlined       { color: var(--butik); }
-.job-card.cat-skolvikarie .card-icon-chip .material-symbols-outlined { color: var(--skolvikarie); }
-.job-card.cat-delivery .card-icon-chip .material-symbols-outlined    { color: var(--delivery); }
+.job-card.cat-industri .card-icon-chip .material-symbols-outlined       { color: var(--industri); }
 
 /* Status pill (deadline) — bento style */
 .card-status-pill {
@@ -878,9 +860,7 @@ body {
   white-space: nowrap;
 }
 .badge-lager       { background: var(--lager-dim); color: var(--lager); border: 1px solid var(--lager-border); }
-.badge-butik       { background: var(--butik-dim); color: var(--butik); border: 1px solid var(--butik-border); }
-.badge-skolvikarie { background: var(--skolvikarie-dim); color: var(--skolvikarie); border: 1px solid var(--skolvikarie-border); }
-.badge-delivery    { background: var(--delivery-dim); color: var(--delivery); border: 1px solid var(--delivery-border); }
+.badge-industri       { background: var(--industri-dim); color: var(--industri); border: 1px solid var(--industri-border); }
 .badge-urgent { background: var(--urgent-bg); color: var(--urgent); border: 1px solid rgba(255,180,171,.3); }
 .badge-soon { background: var(--soon-bg); color: var(--soon); border: 1px solid rgba(251,191,36,.3); }
 .badge-neutral { background: rgba(144,143,160,.1); color: var(--outline); border: 1px solid rgba(144,143,160,.2); }
@@ -958,9 +938,7 @@ body {
   flex-shrink: 0;
 }
 .job-row.cat-lager       .row-dot { background: var(--lager); }
-.job-row.cat-butik       .row-dot { background: var(--butik); }
-.job-row.cat-skolvikarie .row-dot { background: var(--skolvikarie); }
-.job-row.cat-delivery    .row-dot { background: var(--delivery); }
+.job-row.cat-industri       .row-dot { background: var(--industri); }
 
 .row-main {
   display: flex;
@@ -1155,62 +1133,6 @@ footer {
 .modal-body { font-size: 13.5px; color: var(--on-surface-dim); line-height: 1.6; }
 .modal-body code { font-family: var(--font-mono); font-size: 12px; background: var(--surface-high); padding: 1px 5px; border-radius: 4px; }
 .modal-actions { display: flex; gap: .75rem; justify-content: flex-end; flex-wrap: wrap; }
-
-/* ═══ DADDY GATE ═══ */
-#modal-daddy { z-index: 400; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: rgba(6,14,32,.88); }
-#modal-daddy .modal-box { max-width: 420px; align-items: center; text-align: center; gap: 1rem; }
-.daddy-title {
-  font-family: var(--font-mono);
-  font-size: clamp(1.1rem, 4.5vw, 1.45rem);
-  font-weight: 700;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--on-surface);
-}
-.daddy-choices { display: flex; gap: .75rem; flex-wrap: wrap; justify-content: center; }
-.daddy-note {
-  min-height: 1.1rem;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: .08em;
-  text-transform: lowercase;
-  color: var(--primary);
-}
-.daddy-note.good { color: #4ade80; }
-#daddy-yes.correct {
-  background: linear-gradient(135deg, #22c55e, #16a34a);
-  box-shadow: 0 0 34px rgba(74,222,128,.55), inset 0 1px 0 rgba(255,255,255,.2);
-}
-@keyframes daddy-shake {
-  0%,100% { transform: translateX(0); }
-  20% { transform: translateX(-7px); }
-  40% { transform: translateX(7px); }
-  60% { transform: translateX(-5px); }
-  80% { transform: translateX(5px); }
-}
-.shake { animation: daddy-shake .4s ease; }
-.daddy-optout {
-  display: inline-flex; align-items: center; gap: .5rem;
-  font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em;
-  color: var(--on-surface-dim); cursor: pointer;
-}
-.daddy-optout input { accent-color: var(--primary); cursor: pointer; }
-
-.daddy-pill {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--on-surface-dim);
-  background: rgba(45,52,73,.5);
-  border: 1px solid var(--outline-dim);
-  border-radius: var(--r-full);
-  padding: 4px 12px;
-  letter-spacing: .04em;
-  cursor: pointer;
-  transition: var(--t);
-}
-.daddy-pill:hover { border-color: var(--primary); color: var(--on-surface); }
-.daddy-pill.on { color: var(--primary); border-color: rgba(192,193,255,.4); }
 
 .dropzone {
   border: 2px dashed var(--outline-dim);
@@ -1443,7 +1365,6 @@ footer {
   <div class="header-top">
     <a class="logo" href="#" aria-label="Jobbportal hem">Jobb<em>portal</em></a>
     <span id="batch-badge" class="batch-badge">Laddar…</span>
-    <button id="daddy-pill" class="daddy-pill" type="button" aria-pressed="true">DADDY: ON</button>
   </div>
 
   <div class="hero-wrap">
@@ -1452,11 +1373,11 @@ footer {
     </video>
     <div class="hero-overlay" aria-hidden="true"></div>
     <div class="hero-content">
-      <p class="hero-sub">Lock in Broski, Keep searching</p>
+      <p class="hero-sub">Tawakkul Al-Allah</p>
       <h1 class="hero-title">Jobb<em>portal</em></h1>
       <div class="hero-pill">
         <span class="hero-pill-badge">New</span>
-        <span class="hero-pill-text">Stockholm · Lager · Butik · Skola · Bud</span>
+        <span class="hero-pill-text">Stockholm · Lager &amp; Logistik · Industri</span>
       </div>
     </div>
   </div>
@@ -1593,21 +1514,6 @@ footer {
 <!-- ═══ TOAST CONTAINER ═══ -->
 <div id="toast-container" aria-live="assertive" aria-atomic="false"></div>
 
-<!-- ═══ MODAL: DADDY GATE ═══ -->
-<div id="modal-daddy" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="daddy-title">
-  <div class="modal-box">
-    <h2 class="daddy-title" id="daddy-title">Who is your daddy</h2>
-    <div class="daddy-choices">
-      <button id="daddy-yes" class="btn-primary" type="button">Hudhayfa</button>
-      <button id="daddy-no" class="btn-glass" type="button">No one</button>
-    </div>
-    <p id="daddy-note" class="daddy-note" role="status" aria-live="polite"></p>
-    <label class="daddy-optout">
-      <input id="daddy-optout" type="checkbox"> don't ask again
-    </label>
-  </div>
-</div>
-
 <!-- ═══ MODAL: CONFIRM SÖK JOBB ═══ -->
 <div id="modal-confirm" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
   <div class="modal-box">
@@ -1673,24 +1579,14 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 // ═══════════════════════════════════════════════════════
 const CATEGORIES = [
   {
-    key: 'lager', name: 'Lager', icon: 'inventory_2',
-    queries:  ['lagerarbetare','lagermedarbetare','orderplockare','terminalarbetare','godsmottagning'],
-    fallback: ['paketsortering','pickare','varuplockare','varuhantering'],
+    key: 'lager', name: 'Lager & Logistik', icon: 'inventory_2',
+    queries:  ['lagerarbetare','lagermedarbetare','truckförare','orderplockare','logistikmedarbetare'],
+    fallback: ['terminalarbetare','godsmottagning','paketsortering','varuhantering','truck'],
   },
   {
-    key: 'butik', name: 'Butik', icon: 'storefront',
-    queries:  ['butiksbiträde','butikssäljare','kassapersonal','varupåfyllare','butiksmedarbetare'],
-    fallback: ['butiksarbete','kassamedarbetare','säljmedarbetare butik','lagerbiträde butik'],
-  },
-  {
-    key: 'skolvikarie', name: 'Skolvikarie', icon: 'school',
-    queries:  ['vikarie skola','elevassistent','resurspedagog','fritidsledare','skolvärd'],
-    fallback: ['skolvikarie','timvikarie skola','elevresurs','fritidshem vikarie'],
-  },
-  {
-    key: 'delivery', name: 'Delivery', icon: 'pedal_bike',
-    queries:  ['cykelbud','matbud','paketutdelare','brevbärare','bud utan körkort'],
-    fallback: ['bud cykel','hemleverans','paketutlämning','postutdelare'],
+    key: 'industri', name: 'Industri', icon: 'factory',
+    queries:  ['produktionsmedarbetare','industriarbetare','maskinoperatör','montör','operatör'],
+    fallback: ['produktionsarbetare','processoperatör','montering','tillverkning','industri'],
   },
 ];
 
@@ -1704,13 +1600,23 @@ const CONFIG = {
   SUPABASE_URL: 'https://gdcrdgrhwtvekpvaydkd.supabase.co',
   SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdkY3JkZ3Jod3R2ZWtwdmF5ZGtkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg3NTUwNDMsImV4cCI6MjA5NDMzMTA0M30.ulTCmPAVRcjGbhfGQJo_Q6t3hriq5V4aid0dDZS4RkA',
   API_BASE: 'https://jobsearch.api.jobtechdev.se',
-  REGION: 'CifL_Rzy_Mku',
-  TARGET_PER_CATEGORY: 13,
+  // JobTech taxonomy ids. Håbo is in Uppsala county, so a county search can't be used.
+  MUNICIPALITY_IDS: [
+    'AvNB_uwa_6n6', // Stockholm
+    'zHxw_uJZ_NJ8', // Solna
+    'UTJZ_zHH_mJm', // Sundbyberg
+    'qm5H_jsD_fUF', // Järfälla
+    'Z5Cq_SgB_dsB', // Sollentuna
+    '8ryy_X54_xJj', // Sigtuna
+    'w6yq_CGR_Fiv', // Upplands-Bro
+    'Bbs5_JUs_Qh5', // Håbo
+  ],
+  TARGET_PER_CATEGORY: 25,
   SEARCH_QUERIES:   Object.fromEntries(CATEGORIES.map(c => [c.name, c.queries])),
   FALLBACK_QUERIES: Object.fromEntries(CATEGORIES.map(c => [c.name, c.fallback])),
   ALLOWED_MUNICIPALITIES: [
-    'stockholm','solna','sundbyberg','järfälla','sollentuna',
-    'huddinge','botkyrka','haninge','tyresö'
+    'stockholm','solna','sundbyberg','järfälla',
+    'sollentuna','sigtuna','upplands-bro','håbo'
   ]
 };
 
@@ -1982,7 +1888,8 @@ async function importSeenJobsList(jobs) {
 // FETCHING
 // ═══════════════════════════════════════════════════════
 async function fetchSearchQuery(keyword) {
-  const url = `${CONFIG.API_BASE}/search?q=${encodeURIComponent(keyword)}&region=${CONFIG.REGION}&limit=100`;
+  const mun = CONFIG.MUNICIPALITY_IDS.map(id => `&municipality=${id}`).join('');
+  const url = `${CONFIG.API_BASE}/search?q=${encodeURIComponent(keyword)}${mun}&limit=100`;
   const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
   if (!res.ok) throw new Error(`API ${res.status} för "${keyword}"`);
   const data = await res.json();
@@ -2052,105 +1959,69 @@ function normalizeJob(hit, category, batchLabel) {
 }
 
 // ═══════════════════════════════════════════════════════
-// FILTERING — R1, R3–R12  (R2 "heltid only" removed by design)
+// FILTERING — R1–R12
 //  R1  deadline must be in the future
-//  R3  no hard experience demand
-//  R4  no driving licence of any class, no truck cert, no own vehicle
-//  R5  blocklisted roles (phone/door sales, driving, office, IT)
-//  R5b no qualified teaching posts
-//  R5c no evening, night, shift or weekend-only work
-//  R6  municipality must be one of the nine allowed
+//  R2  no ad labelled Heltid (even on-call); ads with no hours label stay
+//  R3  no demand for years of experience (minst X år, X års erfarenhet, flerårig)
+//  R4  B licence, own car and truck A/B are fine; block C/CE/D/DE, YKB, taxi,
+//      and C- or D-class truck demands
+//  R5  blocklisted roles (phone/door sales, driver jobs, F-skatt, office, IT)
+//  R6  municipality must be one of the eight allowed
 //  R7  no clean-criminal-record demand
 //  R8  not already seen in an earlier batch
 //  R9  no duplicate inside this batch (dedupBatch)
 //  R10 url always built from the verified ad id
 //  R11 no fabricated fields — every value comes from the API
-//  R12 target ~13 per category, fallback queries if short
+//  R12 target 25 per group, fallback queries if short
 // ═══════════════════════════════════════════════════════
+const YEARS = String.raw`(?:\d+\+?|ett|två|tre|fyra|fem|sex|sju|åtta|nio|tio)`;
 const HARD_EXP = [
-  /\bminst\s+\d+\s*(?:år|års)\b/i,
-  /\b\d+\s*(?:år|års)\s+erfarenhet\b/i,
-  /\b\d+\+?\s*år\b[^.]{0,40}\berfarenhet\b/i,
-  /\berfarenhet\s+(?:som\s+)?krävs\b/i,
-  /\bkrav\s+på\s+erfarenhet\b/i,
-  /\bdu\s+måste\s+ha\s+erfarenhet\b/i,
-  /\bdu\s+ska\s+ha\s+minst\s+\d+\s*år\b/i,
-  /\b\d+\s*år\s+av\s+yrkeserfarenhet\b/i,
-  /\bflerårig\s+erfarenhet\b/i,
-  /\bgedigen\s+erfarenhet\b/i,
-  /\bdokumenterad\s+erfarenhet\b/i,
-  /\bvana\s+(?:av|från)\s+(?:liknande|branschen)\b/i,
+  new RegExp(String.raw`\bminst\s+${YEARS}\s*års?\b`, 'i'),
+  new RegExp(String.raw`(?<![\wåäö])${YEARS}\s*års?\s+(?:[\wåäö]+\s+){0,2}[\wåäö]*erfarenhet`, 'i'),
+  /\bflerårig/i,
 ];
+const AGE_CTX = /\b(?:vara|fyllt|fylla|ålder|åldern|gammal|myndig)\b|år\s+fyllda|års\s+ålder/i;
 const SOFT_CTX = /meriterande|meriterande\s+är|är\s+meriterande|\bfördel\b|önskvärt|plus\s+om|bonus\s+om|är\s+ett\s+plus/i;
+// Heavy / professional licences only. B licence and own car are fine.
 const HARD_LICENSE = [
-  /\bc[- ]?körkort\b/i, /\bce[- ]?körkort\b/i, /\bd[- ]?körkort\b/i, /\bde[- ]?körkort\b/i,
+  /\b[cd]1?e?[- ]?körkort/i,
+  /\bbehörighet\s+[cd]1?e?\b(?!\.)/i,
   /\bykb\b/i, /\byrkeskompetensbevis\b/i, /\btaxiförarleg/i, /\btaxileg\b/i,
-  /\bb[- ]?körkort\b/i,
-  /\bkörkort\s*(?:krävs|är\s+ett\s+krav|är\s+krav)\b/i,
-  /\bkrav\s+på\s+körkort\b/i,
-  /\bdu\s+(?:måste|ska)\s+ha\s+körkort\b/i,
-  /\binnehar\s+körkort\b/i,
-  /\bgiltigt\s+körkort\b/i,
-  /\bmanuellt\s+körkort\b/i,
 ];
-const TRUCK_TERMS = /truckkort|motvikt(?:truck)?|skjutstativ|åkstaplare|terminaltruck|tlp\s*10|a1-truck|a2-truck|b1-truck/i;
-const TRUCK_HARD = /\b(krav|måste|krävs|obligat|kräver)\b/i;
+// Truck classes C and D. Classes A and B are fine.
+const TRUCK_CD = [
+  /\b[cd]\d?[- ]?truck/i,
+  /\b[cd]\d?[- ]?behörighet/i,
+  /\btruck[\wåäö]*\s+(?:[ab]\d?\s*(?:,|och|\+|&|samt|\/)\s*)*[cd]\d?\b(?!\.)/i,
+];
 const TRUCK_SOFT = /meriterande|fördel|önskvärt|plus/i;
 const BLACKLIST_TEXT = [
   // sales by phone or door
   /\btelefonförsälj/i, /\btelemarketing\b/i, /\bd2d\b/i, /door.to.door/i,
   /\butgående\s+samtal\b/i, /\bkalla\s+samtal\b/i, /\bcold\s*call/i,
-  // driving roles — no licence, so none of these are reachable
+  // driver jobs — not wanted, even with a B licence
   /\btaxi(?:chaufför|förare|leg)\b/i, /färdtjänst.*taxi|taxi.*färdtjänst/i,
   /\buber\b|\bbolt\b/i,
   /bussförare|buss\s*chaufför|spårtrafik|tunnelbana\s*förar/i,
   /lastbilschaufför|distributionsförare|budbilsförare|budbilschaufför/i,
-  // self-employment and own-vehicle gigs
-  /f-skatt\s+krävs|eget\s+fordon\s+krävs|egen\s+bil\s+krävs/i,
+  // self-employment (F-skatt). Own car is fine.
+  /f-skatt(?:sedel)?\s+(?:krävs|är\s+ett\s+krav)|krav\s+på\s+f-skatt|(?:ha|innehar|inneha)\s+(?:egen\s+)?f-skatt/i,
 ];
 
 const BLACKLIST_TITLE = [
-  /\btaxi\b/i, /bussförare|buss\s*chaufför/i, /\bchaufför\b/i, /\bförare\b/i,
+  /\btaxi\b/i, /bussförare|buss\s*chaufför/i, /\bchaufför\b/i, /(?<!truck[\s-]?)\bförare\b/i,
   /\bsäljare\b|account\s*manager|telefonförsäljare|innesäljare|utesäljare/i,
   /systemutvecklare|programmerare|\bit\s*konsult|\bit-tekniker\b/i,
-  /truckförare|truck\s*förar/i,
   /\bekonomiassistent\b|\blöneadministratör\b|\brekryterare\b/i,
 ];
 const CLEAN_RECORD = /rent?\s+belastningsregister\s+krävs|belastningsregister\s+(?:utan|som\s+är\s+rent?)|(?:kräver|krav\s+på)\s+(?:ett\s+)?rent?\s+belastningsregister/i;
 
-// R5b — the user has no teaching qualification.
-// Blocks school ads that demand one; keeps vikarie / assistant / after-school roles.
-const TEACHER_QUALIFIED = [
-  /lärarlegitimation/i, /\blegitimerad\s+lärare\b/i, /\bbehörig\s+lärare\b/i,
-  /lärarexamen/i, /\blärarutbildning\s+krävs\b/i, /\bpedagogisk\s+högskoleexamen\b/i,
-  /\bförskollärarexamen\b/i, /\bförskollärarlegitimation\b/i,
-  /\bspeciallärare\b/i, /\bspecialpedagog\b/i,
-];
-function passesR5b(hit) {
-  const text = getText(hit);
-  return !TEACHER_QUALIFIED.some(p => p.test(text));
-}
-
-// R5c — daytime and morning work only. Hard block, no warning badge.
-// Deliberately narrower than "any mention of evening/weekend": ordinary Swedish
-// retail ads routinely carry boilerplate like "arbete dagtid, kvällar och helger"
-// to describe general availability, not the actual assigned shift. A bare match on
-// "kvällar" or a "kväll och helg" combo would reject that boilerplate along with the
-// ads that really mean evening/night work — likely zeroing out Butik week after
-// week. This list only matches phrasing that names the shift itself.
-const OFF_HOURS = [
-  /\bkvällspass\b/i, /\bkvällsarbete\b/i, /\bkvällstid\b/i,
-  /\bnattpass\b/i, /\bnattarbete\b/i, /\bnattskift\b/i, /\bnattetid\b/i, /\bnatt\b/i,
-  /\bskiftarbete\b/i, /\bskiftgång\b/i, /\btvåskift\b/i, /\btreskift\b/i,
-  /\brullande\s+schema\b/i, /\bob-tillägg\b/i, /\bhelgpass\b/i,
-  /\bdygnet\s+runt\b/i,
-];
-function passesR5c(hit) {
-  const text = getText(hit);
-  return !OFF_HOURS.some(p => p.test(text));
-}
-
 function getText(hit) { return (hit.description?.text || '') + ' ' + (hit.headline || ''); }
+
+// R2 — no full-time. Any ad the API labels "Heltid" goes, even on-call ones.
+function passesR2(hit) {
+  return (hit.working_hours_type?.label || '').trim().toLowerCase() !== 'heltid';
+}
 
 function passesR1(hit, today) {
   const d = hit.application_deadline;
@@ -2163,42 +2034,23 @@ function passesR3(hit) {
   const text = getText(hit);
   for (const pat of HARD_EXP) {
     const m = pat.exec(text);
-    if (m) {
-      const ctx = text.substring(Math.max(0, m.index - 80), m.index + m[0].length + 80);
-      if (!SOFT_CTX.test(ctx)) return false;
-    }
+    if (!m) continue;
+    const near = text.substring(Math.max(0, m.index - 25), m.index + m[0].length + 15);
+    if (AGE_CTX.test(near)) continue;
+    const ctx = text.substring(Math.max(0, m.index - 80), m.index + m[0].length + 80);
+    if (!SOFT_CTX.test(ctx)) return false;
   }
   return true;
 }
 
 function passesR4(hit) {
-  const text = getText(hit).toLowerCase();
-  for (const p of HARD_LICENSE) {
+  const text = getText(hit);
+  for (const p of [...HARD_LICENSE, ...TRUCK_CD]) {
     const m = p.exec(text);
     if (!m) continue;
     const ctx = text.substring(Math.max(0, m.index - 90), m.index + m[0].length + 90);
     if (!TRUCK_SOFT.test(ctx)) return false;
   }
-  // Manual transmission as hard requirement
-  if (/manuell\s+växellåda/i.test(text)) {
-    const m = /manuell\s+växellåda/i.exec(text);
-    if (m) {
-      const ctx = text.substring(Math.max(0, m.index - 80), m.index + 80);
-      if (TRUCK_HARD.test(ctx) && !TRUCK_SOFT.test(ctx)) return false;
-    }
-  }
-  // Truckkort
-  const tm = [...text.matchAll(new RegExp(TRUCK_TERMS, 'gi'))];
-  for (const m of tm) {
-    const ctx = text.substring(Math.max(0, m.index - 100), m.index + 100);
-    const isHard = TRUCK_HARD.test(ctx);
-    if (isHard && !TRUCK_SOFT.test(ctx)) return false;
-    if (!isHard) {
-      if (/truckförar|truck\s*sätt/i.test(hit.headline || '')) return false;
-    }
-  }
-  // Own car as hard requirement
-  if (/eget\s+fordon\s+krävs|krav\s+på\s+eget\s+fordon|måste\s+ha\s+eget\s+(?:fordon|bil)/i.test(text)) return false;
   return true;
 }
 
@@ -2221,11 +2073,10 @@ function passesR8(adId, seenSet) { return !seenSet.has(adId); }
 
 function jobPasses(hit, seenSet, today) {
   return passesR1(hit, today) &&
+         passesR2(hit) &&
          passesR3(hit) &&
          passesR4(hit) &&
          passesR5(hit) &&
-         passesR5b(hit) &&
-         passesR5c(hit) &&
          passesR6(hit) &&
          passesR7(hit) &&
          passesR8(hit.id, seenSet);
@@ -2269,8 +2120,8 @@ async function executeSearch() {
       await addToSeen(state.currentBatch);
     }
 
-    // Fetch all 20 queries
-    updateSearchText('Söker via Arbetsförmedlingen…', `0 / 20 frågor klara`);
+    // Fetch all primary queries
+    updateSearchText('Söker via Arbetsförmedlingen…', '');
     let raw = await fetchAllQueries(false);
 
     // Get fresh seen set
@@ -2613,7 +2464,7 @@ function showShortSupplyBanner(picked) {
   if (existing) existing.remove();
   const msgs = CATEGORIES
     .filter(c => picked[c.name].length < CONFIG.TARGET_PER_CATEGORY)
-    .map(c => `Endast ${picked[c.name].length} ${c.name.toLowerCase()}jobb hittades`);
+    .map(c => `${c.name}: endast ${picked[c.name].length} jobb hittades`);
   if (!msgs.length) return;
   const banner = document.createElement('div');
   banner.className = 'supply-banner';
@@ -2941,76 +2792,7 @@ function toggleEl(id, show) { const el = document.getElementById(id); if (el) el
 // ═══════════════════════════════════════════════════════
 // INIT
 // ═══════════════════════════════════════════════════════
-// ═══════════════════════════════════════════════════════
-// DADDY GATE — joke entry popup, once per visit
-// ═══════════════════════════════════════════════════════
-const DADDY_DENIALS = ['stop the cap', 'still capping', 'be serious'];
-let daddyDenials = 0;
-
-function daddyAskEnabled() { return LS.get('daddy_ask', true) !== false; }
-
-function setDaddyAsk(on) {
-  LS.set('daddy_ask', on);
-  const pill = document.getElementById('daddy-pill');
-  pill.textContent = 'DADDY: ' + (on ? 'ON' : 'OFF');
-  pill.classList.toggle('on', on);
-  pill.setAttribute('aria-pressed', String(on));
-  pill.title = on ? 'Frågan visas varje besök' : 'Frågan visas inte längre';
-}
-
-function daddyInert(on) {
-  for (const el of document.body.children) {
-    if (el.id !== 'modal-daddy') el.inert = on;
-  }
-}
-
-function closeDaddyGate() {
-  document.getElementById('modal-daddy').classList.add('hidden');
-  daddyInert(false);
-}
-
-function initDaddyGate() {
-  setDaddyAsk(daddyAskEnabled());
-  document.getElementById('daddy-pill').addEventListener('click', () => {
-    setDaddyAsk(!daddyAskEnabled());
-  });
-
-  const box = document.getElementById('modal-daddy');
-  const note = document.getElementById('daddy-note');
-  const yes = document.getElementById('daddy-yes');
-  const no = document.getElementById('daddy-no');
-  const optout = document.getElementById('daddy-optout');
-
-  no.addEventListener('click', () => {
-    no.classList.remove('shake');
-    void no.offsetWidth;            // restart the animation
-    no.classList.add('shake');
-    note.classList.remove('good');
-    note.textContent = DADDY_DENIALS[Math.min(daddyDenials, DADDY_DENIALS.length - 1)];
-    daddyDenials++;
-  });
-
-  yes.addEventListener('click', () => {
-    yes.classList.add('correct');
-    note.classList.add('good');
-    note.textContent = 'good boy';
-    setTimeout(closeDaddyGate, 1000);
-  });
-
-  optout.addEventListener('change', () => setDaddyAsk(!optout.checked));
-
-  let seen = false;
-  try { seen = sessionStorage.getItem('jp_daddy_seen') === '1'; } catch {}
-  if (!daddyAskEnabled() || seen) return;
-  try { sessionStorage.setItem('jp_daddy_seen', '1'); } catch {}
-
-  box.classList.remove('hidden');
-  daddyInert(true);
-  yes.focus();
-}
-
 window.addEventListener('DOMContentLoaded', async () => {
-  initDaddyGate();
   initStarField();
 
   supabase = initSupabase();
